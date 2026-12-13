@@ -9,6 +9,9 @@ export { schema }
 let _db: ReturnType<typeof createDb> | null = null
 
 function createDb() {
+  console.log('DB_PATH:', process.env.DB_PATH);
+  console.log('CWD:', process.cwd());
+  console.log('USER:', process.env.USER);
   const path = process.env.DB_PATH ?? '.data/blocdeslegendes.sqlite'
   mkdirSync(dirname(path), { recursive: true })
   const sqlite = new Database(path)
